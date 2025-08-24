@@ -1,0 +1,64 @@
+package com.quiz.serviceImpl;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.quiz.entity.Quiz;
+import com.quiz.repository.QuizRepository;
+import com.quiz.service.QuizService;
+
+@Service
+public class QuizServiceImpl implements QuizService{
+
+	@Autowired
+	private QuizRepository quizRepository;
+	
+	
+	public QuizServiceImpl(QuizRepository quizRepository) {
+		this.quizRepository = quizRepository;
+	}
+
+	@Override
+	public Quiz addQuiz(Quiz quiz) {
+		return quizRepository.save(quiz);
+	}
+
+	@Override
+	public List<Quiz> findAll() {
+		return quizRepository.findAll();
+	}
+
+	@Override
+	public Quiz getById(Long id) {
+		return quizRepository.findById(id).orElseThrow(()-> new RuntimeException("quiz not found"));
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
